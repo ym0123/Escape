@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title description">
+  <title id="title">廊下</title>
+  <desc id="description">書斎へ戻る扉と、奥に鍵のかかった出口がある薄暗い廊下。</desc>
+  <defs>
+    <linearGradient id="ceiling" x2="0" y2="1">
+      <stop stop-color="#293936"/>
+      <stop offset="1" stop-color="#46534a"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#66705e"/>
+      <stop offset="1" stop-color="#40483e"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#786044"/>
+      <stop offset="1" stop-color="#382d26"/>
+    </linearGradient>
+    <linearGradient id="exit-door" x2="1" y2="1">
+      <stop stop-color="#c1a477"/>
+      <stop offset="1" stop-color="#806044"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#e4d3a1" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e4d3a1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wall-stone" width="72" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 1h72M36 1v23M0 25h72M18 25v23" stroke="#e0d3b1" stroke-opacity=".09" stroke-width="2"/>
+    </pattern>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="580" fill="#242d29"/>
+  <path d="M0 0h960L600 151H360z" fill="url(#ceiling)"/>
+  <path d="M0 0h360v390H0z" fill="url(#wall)"/>
+  <path d="M600 0h360v390H600z" fill="url(#wall)"/>
+  <path d="M0 0h360v390H0zM600 0h360v390H600z" fill="url(#wall-stone)" opacity=".8"/>
+  <path d="M360 151h240v239H360z" fill="#313b34"/>
+  <path d="M0 390 360 390 360 151 0 0z" fill="#000" opacity=".12"/>
+  <path d="M960 0 600 151v239h360z" fill="#000" opacity=".14"/>
+  <path d="M0 391h960v189H0z" fill="url(#floor)"/>
+  <path d="M0 391 360 151m-190 429 247-189m543 189L600 391m190 189L600 391" stroke="#c3a274" stroke-opacity=".22" stroke-width="3"/>
+  <path d="M0 451h960M0 516h960" stroke="#241f1a" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M0 374h360v17H0zm600 0h360v17H600z" fill="#846846"/>
+
+  <ellipse cx="480" cy="172" rx="190" ry="134" fill="url(#light)"/>
+  <g filter="url(#shadow)">
+    <rect x="406" y="84" width="148" height="282" rx="3" fill="#352c23"/>
+    <rect x="418" y="96" width="124" height="257" fill="url(#exit-door)" stroke="#d0b17a" stroke-width="4"/>
+    <rect x="432" y="111" width="96" height="106" fill="#596057" stroke="#947550" stroke-width="3"/>
+    <path d="M480 111v106m-48-53h96" stroke="#947550" stroke-width="5"/>
+    <path d="M444 237h72v101h-72z" fill="#73543a" stroke="#9d7c52" stroke-width="3"/>
+    <circle cx="519" cy="236" r="5" fill="#e1c276"/>
+    <circle cx="519" cy="236" r="2" fill="#59452c"/>
+  </g>
+  <path d="M392 366h176" stroke="#d7bb84" stroke-opacity=".5" stroke-width="4"/>
+
+  <g filter="url(#shadow)">
+    <path d="M65 193h145v195H65z" fill="#2f2c25" stroke="#a18053" stroke-width="8"/>
+    <path d="M77 205h121v171H77z" fill="#66503a" stroke="#c0a16c" stroke-width="3"/>
+    <rect x="89" y="218" width="96" height="64" fill="#4a544b" stroke="#9e8057" stroke-width="3"/>
+    <rect x="89" y="292" width="96" height="70" fill="#51402f" stroke="#9e8057" stroke-width="3"/>
+    <circle cx="181" cy="293" r="5" fill="#d5b66e"/>
+  </g>
+  <path d="M45 391h187v14H45z" fill="#a27e50"/>
+
+  <g opacity=".8">
+    <path d="M723 174h154v14H723zM723 274h154v14H723z" fill="#967b54"/>
+    <rect x="742" y="137" width="25" height="37" fill="#8a5847"/>
+    <rect x="772" y="126" width="22" height="48" fill="#9d8053"/>
+    <rect x="800" y="145" width="29" height="29" fill="#53645a"/>
+    <rect x="838" y="129" width="18" height="45" fill="#9a6348"/>
+    <path d="M751 274v-48l16-18 17 18v48z" fill="#bb9e68"/>
+    <path d="M779 259h34v15h-34z" fill="#655640"/>
+  </g>
+  <path d="M722 190h156M722 290h156" stroke="#d0b079" stroke-opacity=".3" stroke-width="3"/>
+
+  <path d="M12 1h936v578H12z" fill="none" stroke="#d4d0b1" stroke-opacity=".13" stroke-width="2"/>
+</svg>

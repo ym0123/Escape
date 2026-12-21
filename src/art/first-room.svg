@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title description">
+  <title id="title">静かな書斎</title>
+  <desc id="description">月明かりの窓、机、壁のカレンダー、閉ざされた扉がある書斎。</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#64705a"/>
+      <stop offset="1" stop-color="#3b493d"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#66513d"/>
+      <stop offset="1" stop-color="#342b25"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#a17a4d"/>
+      <stop offset="1" stop-color="#684a31"/>
+    </linearGradient>
+    <linearGradient id="door" x2="1" y2="1">
+      <stop stop-color="#70583e"/>
+      <stop offset="1" stop-color="#453728"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#d5ddbc" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d5ddbc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wallpaper" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M23 7v5m0 22v5M7 23h5m22 0h5" stroke="#d5d0ae" stroke-opacity=".08" stroke-width="2"/>
+      <circle cx="23" cy="23" r="2" fill="#d5d0ae" fill-opacity=".08"/>
+    </pattern>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="960" height="400" fill="url(#wall)"/>
+  <rect width="960" height="400" fill="url(#wallpaper)"/>
+  <path d="M0 0h36v400H0zm924 0h36v400h-36z" fill="#25342e" opacity=".38"/>
+  <path d="M0 355h960v18H0z" fill="#8a6b48"/>
+  <path d="M0 373h960v18H0z" fill="#342e27"/>
+  <path d="M0 391h960v189H0z" fill="url(#floor)"/>
+  <path d="M0 391h960M0 438h960M0 493h960M0 550h960" stroke="#b48b5f" stroke-opacity=".19" stroke-width="3"/>
+  <path d="M170 391 54 580m326-189L286 580m326-189L520 580m326-189L754 580" stroke="#211f1a" stroke-opacity=".3" stroke-width="3"/>
+  <ellipse cx="474" cy="476" rx="270" ry="76" fill="#242b26" opacity=".8"/>
+  <ellipse cx="474" cy="466" rx="244" ry="57" fill="#71634b" opacity=".65"/>
+  <ellipse cx="474" cy="466" rx="226" ry="44" fill="none" stroke="#c6a579" stroke-opacity=".28" stroke-width="2"/>
+
+  <circle cx="154" cy="156" r="185" fill="url(#moonlight)"/>
+  <g filter="url(#shadow)">
+    <rect x="64" y="66" width="190" height="198" rx="3" fill="#2b312b"/>
+    <rect x="76" y="78" width="166" height="174" fill="#9ca98c"/>
+    <rect x="82" y="84" width="154" height="162" fill="#536b68"/>
+    <circle cx="196" cy="119" r="25" fill="#dedbb7"/>
+    <path d="m82 205 44-53 34 36 23-26 53 60v24H82z" fill="#354a41"/>
+    <path d="M158 84v162m-76-81h154" stroke="#342e27" stroke-width="9"/>
+    <path d="M56 265h205v12H56z" fill="#9c754c"/>
+    <path d="M72 277h11v18H72zm161 0h11v18h-11z" fill="#5b4431"/>
+  </g>
+  <path d="M88 306h144" stroke="#c5ad7f" stroke-opacity=".45" stroke-width="2"/>
+  <path d="m106 306 4-18m106 18-4-18" stroke="#c5ad7f" stroke-opacity=".3" stroke-width="2"/>
+
+  <g filter="url(#shadow)">
+    <rect x="626" y="73" width="124" height="171" rx="3" fill="#392f26"/>
+    <rect x="635" y="82" width="106" height="153" fill="#d7cba8"/>
+    <path d="M645 93h86v29h-86z" fill="#8e5142"/>
+    <text x="688" y="113" fill="#f3e8cc" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">APRIL</text>
+    <text x="688" y="153" fill="#514839" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">4月3日</text>
+    <circle cx="662" cy="193" r="15" fill="#eee5ca" stroke="#877b64" stroke-width="2"/>
+    <path d="M662 193v-10m0 10v-10" stroke="#514839" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="662" cy="193" r="2" fill="#8e5142"/>
+    <text x="704" y="199" fill="#8e5142" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">4312</text>
+    <path d="M648 218h80m-80 7h50" stroke="#877b64" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <path d="M619 248h139" stroke="#c2a16e" stroke-width="5"/>
+
+  <g filter="url(#shadow)">
+    <rect x="779" y="99" width="142" height="299" rx="3" fill="#2d2923"/>
+    <rect x="790" y="110" width="120" height="278" fill="url(#door)" stroke="#b08b5b" stroke-width="3"/>
+    <rect x="803" y="124" width="94" height="111" rx="2" fill="#473a2d" stroke="#9a774e" stroke-width="3"/>
+    <rect x="803" y="248" width="94" height="124" rx="2" fill="#4a3b2d" stroke="#9a774e" stroke-width="3"/>
+    <circle cx="886" cy="250" r="7" fill="#d0ae67"/>
+    <circle cx="886" cy="250" r="2" fill="#5b482f"/>
+    <rect x="841" y="385" width="20" height="7" rx="3" fill="#382b20"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M258 350h340l-18 25H275z" fill="#bc9562"/>
+    <path d="M275 375h305v83H275z" fill="url(#wood)"/>
+    <path d="M290 458h20v48h-20zm253 0h20v48h-20z" fill="#513b2a"/>
+    <rect x="321" y="389" width="92" height="45" rx="3" fill="#795638" stroke="#c19a64" stroke-width="2"/>
+    <circle cx="367" cy="411" r="4" fill="#d1b273"/>
+    <rect x="438" y="299" width="79" height="47" rx="5" fill="#b9a77d" stroke="#453b2f" stroke-width="4"/>
+    <rect x="447" y="306" width="61" height="25" rx="3" fill="#5b6250"/>
+    <circle cx="477" cy="338" r="3" fill="#e1c77d"/>
+    <path d="M452 312h8m7 0h8m7 0h8m7 0h7" stroke="#d9d4b8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M275 374h305" stroke="#d6b17c" stroke-opacity=".7" stroke-width="3"/>
+    <path d="M299 506h43m190 0h43" stroke="#8c6944" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g opacity=".9">
+    <path d="M345 335v-41l10-25 10 25v41z" fill="#b5935f"/>
+    <path d="M355 269v-38" stroke="#a98451" stroke-width="4"/>
+    <path d="M340 231q15-24 30 0z" fill="#c6a76d"/>
+    <path d="M353 234h4v11h-4z" fill="#e8d59b"/>
+    <rect x="533" y="321" width="30" height="28" rx="2" fill="#7b5140"/>
+    <path d="M538 321v-20h7v20m4 0v-27h7v27" fill="#b17c4d"/>
+  </g>
+
+  <g opacity=".55">
+    <path d="M90 341h94v8H90z" fill="#b59667"/>
+    <path d="M104 305h12v36h-12zm17-18h12v54h-12zm18 12h12v42h-12zm18-22h12v64h-12z" fill="#8c5944"/>
+    <path d="M107 311h6m12-17h6m12 12h6m12-34h6" stroke="#d0aa72" stroke-width="2"/>
+  </g>
+
+  <rect x="1" y="1" width="958" height="578" fill="none" stroke="#d4d0b1" stroke-opacity=".13" stroke-width="2"/>
+</svg>

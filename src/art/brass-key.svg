@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">真鍮の鍵</title>
+  <circle cx="23" cy="23" r="13" fill="none" stroke="#d8bd76" stroke-width="7"/>
+  <circle cx="23" cy="23" r="4" fill="#26302a"/>
+  <path d="M33 31 54 52h-9v7h-8v-9l-9-9z" fill="#d8bd76" stroke="#92733f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m39 37 5-5m1 12 5-5" stroke="#f0dfa4" stroke-width="2" stroke-linecap="round"/>
+</svg>
