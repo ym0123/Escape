@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -200 640 1400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description">
+  <title id="title">廊下</title>
+  <desc id="description">書斎へ戻る扉と、奥に鍵のかかった出口がある薄暗い廊下。</desc>
+  <defs>
+    <linearGradient id="ceiling" x2="0" y2="1">
+      <stop stop-color="#263632"/>
+      <stop offset="1" stop-color="#4b594e"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#68725e"/>
+      <stop offset="1" stop-color="#353e36"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#826747"/>
+      <stop offset="1" stop-color="#302720"/>
+    </linearGradient>
+    <linearGradient id="door" x2="1" y2="1">
+      <stop stop-color="#cfb37e"/>
+      <stop offset="1" stop-color="#79583d"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#eee0b2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#eee0b2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stone" width="80" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 1h80M40 1v31M0 33h80M20 33v31" stroke="#eee1c2" stroke-opacity=".1" stroke-width="2"/>
+    </pattern>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="-200" width="640" height="1400" fill="#242d29"/>
+  <path d="M0-200h640v368L434 300H206L0 168z" fill="url(#ceiling)"/>
+  <path d="M0-200h206v920H0z" fill="url(#wall)"/>
+  <path d="M434-200h206v920H434z" fill="url(#wall)"/>
+  <path d="M0-200h206v920H0zM434-200h206v920H434z" fill="url(#stone)"/>
+  <path d="M206 168h228v552H206z" fill="#303a33"/>
+  <path d="M0-200 206 168v552H0zm640-200L434 168v552h206z" fill="#000" opacity=".12"/>
+  <path d="M0 720h640v480H0z" fill="url(#floor)"/>
+  <path d="M0 780h640M0 865h640M0 945h640M0 1050h640M0 1150h640" stroke="#241f1a" stroke-opacity=".4" stroke-width="4"/>
+  <path d="M0 1200 206 720m110 480 0-480m318 480L434 720m-82 480 38-480" stroke="#c5a576" stroke-opacity=".23" stroke-width="3"/>
+  <path d="M0 698h206v22H0zm434 0h206v22H434z" fill="#96764c"/>
+  <ellipse cx="320" cy="262" rx="190" ry="150" fill="url(#light)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="230" y="117" width="180" height="553" rx="5" fill="#342b22"/>
+    <rect x="244" y="132" width="152" height="524" fill="url(#door)" stroke="#d2b47a" stroke-width="5"/>
+    <rect x="261" y="150" width="118" height="204" fill="#586057" stroke="#99794e" stroke-width="4"/>
+    <path d="M320 150v204m-59-102h118" stroke="#99794e" stroke-width="7"/>
+    <rect x="261" y="373" width="118" height="264" fill="#74553a" stroke="#99794e" stroke-width="4"/>
+    <circle cx="385" cy="376" r="8" fill="#e0c276"/>
+    <circle cx="385" cy="376" r="3" fill="#59452c"/>
+  </g>
+  <path d="M212 671h216" stroke="#d6bb84" stroke-opacity=".55" stroke-width="5"/>
+
+  <g filter="url(#shadow)">
+    <rect x="12" y="336" width="145" height="349" fill="#2d2923" stroke="#a18053" stroke-width="9"/>
+    <rect x="25" y="349" width="119" height="323" fill="#66503a" stroke="#c0a16c" stroke-width="4"/>
+    <rect x="39" y="369" width="91" height="108" fill="#4a544b" stroke="#9e8057" stroke-width="4"/>
+    <rect x="39" y="491" width="91" height="160" fill="#51402f" stroke="#9e8057" stroke-width="4"/>
+    <circle cx="127" cy="490" r="7" fill="#d5b66e"/>
+  </g>
+  <path d="M0 689h175v22H0z" fill="#a27e50"/>
+
+  <g opacity=".82">
+    <path d="M481 256h116v15H481zm0 146h116v15H481z" fill="#967b54"/>
+    <rect x="495" y="205" width="24" height="51" fill="#8a5847"/>
+    <rect x="527" y="192" width="24" height="64" fill="#9d8053"/>
+    <rect x="559" y="220" width="25" height="36" fill="#53645a"/>
+    <path d="M494 402v-81l30-27 29 27v81z" fill="#bb9e68"/>
+    <path d="M554 386h42v16h-42z" fill="#655640"/>
+  </g>
+  <path d="M480 279h118m-118 146h118" stroke="#d0b079" stroke-opacity=".35" stroke-width="4"/>
+  <rect x="1" y="-199" width="638" height="1398" fill="none" stroke="#e0d6b8" stroke-opacity=".16" stroke-width="2"/>
+</svg>

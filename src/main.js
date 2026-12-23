@@ -32,17 +32,15 @@ class GameApp {
   }
 
   renderSelection() {
+    this.root.className = "selection-screen";
     const header = document.createElement("header");
     header.className = "game-header";
     const eyebrow = document.createElement("p");
     eyebrow.className = "eyebrow";
     eyebrow.textContent = "ESCAPE ROOM";
     const title = document.createElement("h1");
-    title.textContent = "ゲームを選択";
-    const intro = document.createElement("p");
-    intro.className = "introduction";
-    intro.textContent = "プレイするゲームと開始方法を選んでください。";
-    header.append(eyebrow, title, intro);
+    title.textContent = "ゲーム選択";
+    header.append(eyebrow, title);
 
     const list = document.createElement("section");
     list.className = "game-selection";
@@ -56,8 +54,6 @@ class GameApp {
       card.className = "game-choice";
       const gameTitle = document.createElement("h2");
       gameTitle.textContent = game.title;
-      const description = document.createElement("p");
-      description.textContent = game.introduction;
 
       const autoSave = this.readSaveForSelection(game, "auto");
       const manualSave = this.readSaveForSelection(game, "manual");
@@ -71,21 +67,21 @@ class GameApp {
       const actions = document.createElement("div");
       actions.className = "game-choice-actions";
       actions.append(
-        this.createButton("最初から開始", "button button-primary", () => this.startGame(game, "new")),
+        this.createButton("最初から", "button button-primary", () => this.startGame(game, "new")),
         this.createButton(
-          "前回の続きから開始",
+          "続きから",
           "button",
           () => this.startGame(game, "auto"),
           !autoSave,
         ),
         this.createButton(
-          "セーブした場所から開始",
+          "手動セーブから",
           "button",
           () => this.startGame(game, "manual"),
           !manualSave,
         ),
       );
-      card.append(gameTitle, description, details, actions);
+      card.append(gameTitle, details, actions);
       list.append(card);
     }
 
@@ -128,7 +124,7 @@ class GameApp {
       this.game = game;
       this.renderGame();
       if (mode === "new" || mode === "manual") {
-        this.saveAuto(mode === "new" ? "新しいゲームを開始しました。" : "手動セーブから再開しました。");
+        this.saveAuto(mode === "new" ? "ゲームを開始しました。" : "手動セーブから再開しました。");
       } else {
         this.setStatus("前回の続きから再開しました。");
       }
@@ -138,47 +134,160 @@ class GameApp {
   }
 
   renderGame() {
+    this.root.className = "game-screen";
+    this.scene = document.createElement("section");
+    this.scene.className = "scene-illustration";
+    this.scene.setAttribute("aria-label", "部屋");
+
+    this.hud = document.createElement("header");
+    this.hud.className = "top-hud";
+    this.menuButton = this.createButton("☰", "menu-trigger", () => this.openMenu());
+    this.menuButton.setAttribute("aria-label", "メニュー");
+    this.hud.append(this.menuButton);
+    this.inventory = document.createElement("div");
+    this.inventory.className = "inventory-items";
+    this.inventory.setAttribute("aria-label", "持ち物");
+    this.hud.append(this.inventory);
+
     this.status = document.createElement("p");
-    this.status.className = "status";
+    this.status.className = "game-message";
     this.status.setAttribute("role", "status");
     this.status.setAttribute("aria-live", "polite");
 
-    const header = document.createElement("header");
-    header.className = "game-header";
-    const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = "ESCAPE ROOM · 01";
-    const title = document.createElement("h1");
-    title.textContent = this.game.title;
-    const intro = document.createElement("p");
-    intro.className = "introduction";
-    intro.textContent = this.game.introduction;
-    header.append(eyebrow, title, intro);
+    this.menuDialog = document.createElement("dialog");
+    this.menuDialog.className = "menu-dialog";
+    this.menuDialog.setAttribute("aria-labelledby", "menu-title");
+    this.menuDialog.addEventListener("cancel", (event) => event.preventDefault());
 
-    const controls = document.createElement("nav");
-    controls.className = "game-controls";
-    controls.setAttribute("aria-label", "ゲームメニュー");
-    controls.append(
+    this.puzzleDialog = document.createElement("dialog");
+    this.puzzleDialog.className = "puzzle-dialog";
+    this.puzzleDialog.setAttribute("aria-labelledby", "puzzle-title");
+    this.puzzleDialog.addEventListener("cancel", (event) => event.preventDefault());
+
+    this.root.replaceChildren(this.scene, this.menuDialog, this.puzzleDialog);
+    this.renderScene();
+    this.renderInventory();
+  }
+
+  renderScene() {
+    const room = this.session.getCurrentRoom();
+    const artwork = document.createElement("div");
+    artwork.className = "scene-artwork";
+    if (!room.artSize) {
+      throw new Error(`Missing artwork dimensions for room: ${room.id}`);
+    }
+    artwork.style.setProperty("--art-ratio", String(room.artSize.width / room.artSize.height));
+
+    const image = document.createElement("img");
+    image.src = room.art;
+    image.alt = room.sceneAlt;
+    image.draggable = false;
+    artwork.append(image);
+    this.scene.replaceChildren(artwork);
+
+    for (const hotspot of room.hotspots) {
+      if (!hotspot.sceneArea) {
+        throw new Error(`Missing scene position for hotspot: ${hotspot.id}`);
+      }
+      const button = document.createElement("button");
+      button.className = "scene-hotspot";
+      button.type = "button";
+      button.tabIndex = -1;
+      button.setAttribute("aria-label", hotspot.label);
+      button.style.left = `${hotspot.sceneArea.left}%`;
+      button.style.top = `${hotspot.sceneArea.top}%`;
+      button.style.width = `${hotspot.sceneArea.width}%`;
+      button.style.height = `${hotspot.sceneArea.height}%`;
+      button.addEventListener("click", () => this.interact(hotspot));
+      artwork.append(button);
+    }
+    artwork.append(this.hud, this.status);
+  }
+
+  renderInventory() {
+    const items = this.session.getInventory();
+    const menuButton = this.menuButton;
+    const fragment = document.createDocumentFragment();
+    for (const item of items) {
+      const button = document.createElement("button");
+      button.className = "inventory-item-button";
+      button.type = "button";
+      button.tabIndex = -1;
+      button.setAttribute("aria-label", item.name);
+      button.setAttribute("aria-pressed", String(this.session.selectedItemId === item.id));
+      button.title = item.name;
+      const icon = document.createElement("img");
+      icon.src = item.icon;
+      icon.alt = "";
+      button.append(icon);
+      button.addEventListener("click", () => {
+        const selectedItemId = this.session.toggleSelectedItem(item.id);
+        this.renderInventory();
+        this.saveAuto(
+          selectedItemId
+            ? `${item.name}：${item.description} 使う場所をタップしてください。`
+            : `${item.name}の選択を解除しました。`,
+        );
+      });
+      fragment.append(button);
+    }
+    this.inventory.replaceChildren(fragment);
+    if (!menuButton.isConnected) {
+      throw new Error("The game menu button was removed unexpectedly");
+    }
+  }
+
+  renderMenu() {
+    const heading = document.createElement("h2");
+    heading.id = "menu-title";
+    heading.textContent = "メニュー";
+    const actions = document.createElement("div");
+    actions.className = "menu-actions";
+    const autoSave = this.readSaveForSelection(this.game, "auto");
+    const manualSave = this.readSaveForSelection(this.game, "manual");
+    actions.append(
       this.createButton("手動セーブ", "button button-primary", () => this.saveManual()),
-      this.createButton("ゲーム選択へ戻る", "button", () => this.renderSelection()),
+      this.createButton(
+        "オートセーブからロード",
+        "button",
+        () => this.loadGame("auto"),
+        !autoSave,
+      ),
+      this.createButton(
+        "手動セーブからロード",
+        "button",
+        () => this.loadGame("manual"),
+        !manualSave,
+      ),
+      this.createButton("タイトルに戻る", "button", () => {
+        this.menuDialog.close();
+        this.renderSelection();
+      }),
+      this.createButton("閉じる", "button button-quiet", () => this.menuDialog.close()),
     );
+    this.menuDialog.replaceChildren(heading, actions);
+  }
 
-    const layout = document.createElement("div");
-    layout.className = "game-layout";
-    this.scene = document.createElement("section");
-    this.scene.className = "scene-card";
-    this.scene.setAttribute("aria-label", "部屋");
-    this.inventory = document.createElement("aside");
-    this.inventory.className = "inventory-card";
-    this.inventory.setAttribute("aria-label", "持ち物");
-    layout.append(this.scene, this.inventory);
+  openMenu() {
+    this.renderMenu();
+    this.menuDialog.showModal();
+  }
 
-    this.dialog = document.createElement("dialog");
-    this.dialog.className = "puzzle-dialog";
-    this.dialog.setAttribute("aria-labelledby", "puzzle-title");
-    this.dialog.addEventListener("cancel", (event) => event.preventDefault());
-    this.root.replaceChildren(header, controls, layout, this.status, this.dialog);
-    this.render();
+  loadGame(slot) {
+    try {
+      const record = this.saveManager.load(this.game, slot);
+      if (!record) {
+        throw new Error("セーブデータがありません。");
+      }
+      this.session = new GameSession(this.game, record.state);
+      this.menuDialog.close();
+      this.renderScene();
+      this.renderInventory();
+      this.setStatus(slot === "auto" ? "オートセーブから再開しました。" : "手動セーブから再開しました。");
+    } catch (error) {
+      this.setStatus(`ロードに失敗しました: ${error.message}`);
+      this.menuDialog.close();
+    }
   }
 
   saveAuto(message) {
@@ -199,101 +308,11 @@ class GameApp {
         throw this.storageError ?? new Error("Browser storage is not available");
       }
       this.saveManager.save(this.game, "manual", this.session.exportState());
+      this.menuDialog.close();
       this.setStatus("手動セーブしました。");
     } catch (error) {
       this.setStatus(`手動セーブに失敗しました: ${error.message}`);
     }
-  }
-
-  render() {
-    const room = this.session.getCurrentRoom();
-    const sceneTitle = document.createElement("h2");
-    sceneTitle.textContent = room.name;
-    const sceneDescription = document.createElement("p");
-    sceneDescription.className = "scene-description";
-    sceneDescription.textContent = room.scene;
-    const illustration = document.createElement("div");
-    illustration.className = "scene-illustration";
-    const image = document.createElement("img");
-    image.src = room.art;
-    image.alt = room.sceneAlt;
-    image.draggable = false;
-    illustration.append(image);
-
-    for (const hotspot of room.hotspots) {
-      const button = document.createElement("button");
-      if (!hotspot.sceneArea) {
-        throw new Error(`Missing scene position for hotspot: ${hotspot.id}`);
-      }
-      button.className = "scene-hotspot";
-      button.type = "button";
-      button.tabIndex = -1;
-      button.setAttribute("aria-label", hotspot.label);
-      button.style.left = `${hotspot.sceneArea.left}%`;
-      button.style.top = `${hotspot.sceneArea.top}%`;
-      button.style.width = `${hotspot.sceneArea.width}%`;
-      button.style.height = `${hotspot.sceneArea.height}%`;
-      button.addEventListener("click", () => this.interact(hotspot));
-      illustration.append(button);
-    }
-
-    this.scene.replaceChildren(sceneTitle, sceneDescription, illustration);
-
-    const inventoryTitle = document.createElement("h2");
-    inventoryTitle.textContent = "持ち物";
-    const items = this.session.getInventory();
-    const itemButtons = document.createElement("div");
-    itemButtons.className = "inventory-items";
-    if (items.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "inventory-empty";
-      empty.textContent = "まだ何も持っていない";
-      itemButtons.append(empty);
-    } else {
-      for (const item of items) {
-        const button = document.createElement("button");
-        button.className = "inventory-item-button";
-        button.type = "button";
-        button.tabIndex = -1;
-        button.setAttribute("aria-label", item.name);
-        button.setAttribute("aria-pressed", String(this.session.selectedItemId === item.id));
-        button.title = item.name;
-        const icon = document.createElement("img");
-        icon.src = item.icon;
-        icon.alt = "";
-        const name = document.createElement("span");
-        name.textContent = item.name;
-        button.append(icon, name);
-        button.addEventListener("click", () => {
-          const selectedItemId = this.session.toggleSelectedItem(item.id);
-          this.render();
-          this.saveAuto(
-            selectedItemId
-              ? `${item.name}を選択中。使いたい場所をタップしてください。`
-              : `${item.name}の選択を解除しました。`,
-          );
-        });
-        itemButtons.append(button);
-      }
-    }
-    const itemDetail = document.createElement("div");
-    itemDetail.className = "item-detail";
-    const selectedItem = items.find((item) => item.id === this.session.selectedItemId);
-    if (selectedItem) {
-      const detailName = document.createElement("h3");
-      detailName.textContent = selectedItem.name;
-      const detailDescription = document.createElement("p");
-      detailDescription.textContent = selectedItem.description;
-      const usageHint = document.createElement("p");
-      usageHint.className = "item-usage-hint";
-      usageHint.textContent = "選択中です。使いたい場所をタップしてください。";
-      itemDetail.append(detailName, detailDescription, usageHint);
-    } else {
-      const hint = document.createElement("p");
-      hint.textContent = "アイコンを選ぶと説明が表示されます。";
-      itemDetail.append(hint);
-    }
-    this.inventory.replaceChildren(inventoryTitle, itemButtons, itemDetail);
   }
 
   interact(hotspot) {
@@ -307,10 +326,10 @@ class GameApp {
     } else if (result.type === "puzzle") {
       this.openPuzzle(result.puzzle, hotspot, this.session.getCurrentRoom());
     } else if (result.type === "navigated") {
-      this.render();
+      this.renderScene();
       this.saveAuto(`「${result.room.name}」へ移動した。`);
     } else if (result.type === "escaped") {
-      this.render();
+      this.renderScene();
       this.saveAuto("扉が開いた。脱出した！");
     } else {
       this.setStatus("ここからはもう脱出できない。");
@@ -318,8 +337,8 @@ class GameApp {
   }
 
   createZoomView(room, zoomArea) {
-    if (!zoomArea) {
-      throw new Error(`Missing zoom area for room: ${room.id}`);
+    if (!zoomArea || !room.artSize) {
+      throw new Error(`Missing zoom dimensions for room: ${room.id}`);
     }
 
     const view = document.createElement("div");
@@ -330,8 +349,8 @@ class GameApp {
     image.src = room.art;
     image.alt = "";
     image.draggable = false;
-    image.style.width = `${(960 / zoomArea.width) * 100}%`;
-    image.style.height = `${(580 / zoomArea.height) * 100}%`;
+    image.style.width = `${(room.artSize.width / zoomArea.width) * 100}%`;
+    image.style.height = `${(room.artSize.height / zoomArea.height) * 100}%`;
     image.style.left = `${(-zoomArea.x / zoomArea.width) * 100}%`;
     image.style.top = `${(-zoomArea.y / zoomArea.height) * 100}%`;
     view.append(image);
@@ -343,21 +362,15 @@ class GameApp {
     title.id = "puzzle-title";
     title.textContent = "拡大表示";
 
-    const close = document.createElement("button");
-    close.className = "button button-quiet";
-    close.type = "button";
-    close.tabIndex = -1;
-    close.textContent = "閉じる";
-    close.addEventListener("click", () => this.dialog.close());
-
+    const close = this.createButton("閉じる", "button button-quiet", () => this.puzzleDialog.close());
     const description = document.createElement("p");
     description.className = "zoom-description";
     description.textContent = hotspot.description;
     const actions = document.createElement("div");
     actions.className = "puzzle-actions";
     actions.append(close);
-    this.dialog.replaceChildren(title, this.createZoomView(room, hotspot.zoomArea), description, actions);
-    this.dialog.showModal();
+    this.puzzleDialog.replaceChildren(title, this.createZoomView(room, hotspot.zoomArea), description, actions);
+    this.puzzleDialog.showModal();
   }
 
   openPuzzle(puzzle, hotspot, room) {
@@ -368,14 +381,14 @@ class GameApp {
     const content = plugin.render(puzzle, {
       onSolve: () => {
         this.session.completePuzzle(puzzle.id);
-        this.dialog.close();
-        this.render();
+        this.puzzleDialog.close();
+        this.renderInventory();
         this.saveAuto(puzzle.solvedMessage);
       },
-      onClose: () => this.dialog.close(),
+      onClose: () => this.puzzleDialog.close(),
     });
-    this.dialog.replaceChildren(title, this.createZoomView(room, hotspot.zoomArea), content);
-    this.dialog.showModal();
+    this.puzzleDialog.replaceChildren(title, this.createZoomView(room, hotspot.zoomArea), content);
+    this.puzzleDialog.showModal();
   }
 
   setStatus(message) {
