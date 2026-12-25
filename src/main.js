@@ -17,6 +17,7 @@ class GameApp {
       this.storageError = error;
     }
     this.root.addEventListener("keydown", (event) => event.preventDefault());
+    document.addEventListener("fullscreenchange", () => this.updateFullscreenButton());
     this.renderSelection();
   }
 
@@ -143,11 +144,15 @@ class GameApp {
     this.hud.className = "top-hud";
     this.menuButton = this.createButton("☰", "menu-trigger", () => this.openMenu());
     this.menuButton.setAttribute("aria-label", "メニュー");
+    this.fullscreenButton = this.createButton("⛶", "fullscreen-trigger", () => this.toggleFullscreen());
+    this.fullscreenButton.setAttribute("aria-label", "全画面表示");
+    this.fullscreenButton.setAttribute("aria-pressed", "false");
+    this.fullscreenButton.title = "全画面表示";
     this.hud.append(this.menuButton);
     this.inventory = document.createElement("div");
     this.inventory.className = "inventory-items";
     this.inventory.setAttribute("aria-label", "持ち物");
-    this.hud.append(this.inventory);
+    this.hud.append(this.inventory, this.fullscreenButton);
 
     this.status = document.createElement("p");
     this.status.className = "game-message";
@@ -167,6 +172,7 @@ class GameApp {
     this.root.replaceChildren(this.scene, this.menuDialog, this.puzzleDialog);
     this.renderScene();
     this.renderInventory();
+    this.updateFullscreenButton();
   }
 
   renderScene() {
@@ -271,6 +277,35 @@ class GameApp {
   openMenu() {
     this.renderMenu();
     this.menuDialog.showModal();
+  }
+
+  async toggleFullscreen() {
+    try {
+      if (document.fullscreenElement === this.root) {
+        if (typeof document.exitFullscreen !== "function") {
+          throw new Error("このブラウザーでは全画面表示を終了できません。");
+        }
+        await document.exitFullscreen();
+      } else {
+        if (typeof this.root.requestFullscreen !== "function") {
+          throw new Error("このブラウザーでは全画面表示を利用できません。");
+        }
+        await this.root.requestFullscreen();
+      }
+    } catch (error) {
+      this.setStatus(`全画面表示を切り替えられませんでした: ${error.message}`);
+    }
+  }
+
+  updateFullscreenButton() {
+    if (!this.fullscreenButton || !this.fullscreenButton.isConnected) {
+      return;
+    }
+    const isFullscreen = document.fullscreenElement === this.root;
+    const label = isFullscreen ? "全画面表示を終了" : "全画面表示";
+    this.fullscreenButton.setAttribute("aria-label", label);
+    this.fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
+    this.fullscreenButton.title = label;
   }
 
   loadGame(slot) {

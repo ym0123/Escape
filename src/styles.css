@@ -223,7 +223,8 @@ p {
   gap: 14px;
 }
 
-.menu-trigger {
+.menu-trigger,
+.fullscreen-trigger {
   display: grid;
   width: 52px;
   height: 52px;
@@ -237,6 +238,11 @@ p {
   line-height: 1;
   cursor: default;
   backdrop-filter: blur(8px);
+}
+
+.fullscreen-trigger[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: rgba(200, 217, 144, 0.26);
 }
 
 .inventory-items {
@@ -439,6 +445,7 @@ p {
   }
 
   .menu-trigger,
+  .fullscreen-trigger,
   .inventory-item-button {
     width: 46px;
     height: 46px;
